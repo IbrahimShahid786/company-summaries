@@ -27,7 +27,7 @@ of the company. It answers one question: **is there any reason not to proceed, o
 |---|---|---|
 | No warning signs at all | 23 | Most companies are fine, so "nothing found" must be said as clearly as a problem |
 | Status "Winding up" | 2 | The company is being closed down: the most serious signal |
-| Winding-up petitions against the company | 5 (8 petitions) | A creditor asked a court to close the company |
+| Winding-up petitions against the company | 4 (8 petitions) | A creditor asked a court to close the company |
 | Audit "disclaimer" or "going concern" doubt | 3 | The auditor could not confirm the accounts, or doubts the company will survive |
 | Pending cases where the company is the **defendant** | 6 | It may have to pay. As plaintiff, it is usually chasing its own debtors, which is less of a concern |
 | Loss in the latest year / negative equity | 11 / 1 | Financial weakness, but not on its own a reason to reject |
@@ -78,13 +78,13 @@ data/companies.jsonl ──▶ facts.py ──▶ red flags + key facts (plain P
   appointments in late 2025 "future dates, possibly data errors". It also printed the template literally
   ("**N issue(s) need review**"). I added the record date and a definition of a red flag.
 - **v1 → v2.** Reading the raw JSON (about 1,900 tokens), the LLM still missed 8 of 36 red flags, including both
-  winding-up petitions for SYN-000545, and raised false alarms on 20 of 50 companies. So I moved finding the red flags
+  winding-up petitions for SYN-000545. It raised false alarms on 17 of the 23 clean companies, and called 3 companies with real red flags clean. So I moved finding the red flags
   into code, where it is exact, and gave the LLM the checked list.
 - **v2 → v3.** v2 caught every flag, but 3 summaries still began "N issue(s)", and they were the riskiest companies
   (SYN-000451, SYN-000545, SYN-001212). Counting is easy for code, so code writes the verdict.
-- **v3 → v4.** Reading v3 by hand, 9 summaries said "No red flags found" and then listed a bullet anyway (usually a
-  court case where the company is the plaintiff), and 22 ended with filler such as "All required information is
-  present." So code writes the bullets too, and the LLM only writes the context sentences.
+- **v3 → v4.** Reading v3 by hand, 8 summaries said "No red flags found" and then listed a bullet anyway (usually a
+  court case where the company is the plaintiff), and many ended with filler such as "All required information is
+  present." (29 of 50). So code writes the bullets too, and the LLM only writes the context sentences.
 
 **The idea, taken all the way:** *anything code can do reliably, code should do. The LLM only does what code
 cannot: turn facts into clear sentences.*
